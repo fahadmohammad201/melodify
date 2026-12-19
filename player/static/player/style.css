@@ -1,0 +1,222 @@
+body {
+    background-color: antiquewhite;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+nav {
+    font-family: 'Ubuntu', sans-serif;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style-type: none;
+    height: 65px;
+    background-color: black;
+    color: white;
+}
+
+nav ul li {
+    padding: 0 12px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    font-weight: bolder;
+    font-size: 1.3rem;
+}
+
+.logo {
+    display: inline-block;
+    width: 44px;
+    height: 44px;
+    margin: 0 8px;
+    background: url('mlogo.png') center / contain no-repeat;
+}
+
+.container {
+    min-height: 72vh;
+    background-color: black;
+    color: white;
+    font-family: 'Varela Round', sans-serif;
+    display: flex;
+    margin: 23px auto;
+    width: 70%;
+    border-radius: 12px;
+    padding: 34px;
+    background-image: url('catbg.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: right center;
+}
+
+.songItemContainer {
+    margin-top: 74px;
+}
+
+.songLink {
+    display: block;
+}
+
+.songItem {
+    height: 50px;
+    display: flex;
+    background-color: white;
+    color: black;
+    margin: 12px 0;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 34px;
+}
+
+.songLink:hover .songItem,
+.songItem.active {
+    background-color: #e3e3e3;
+}
+
+.songItem img,
+.coverFallback {
+    width: 43px;
+    height: 43px;
+    margin: 0 23px;
+    border-radius: 34px;
+    object-fit: cover;
+}
+
+.coverFallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: black;
+    color: white;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.songName {
+    flex: 1;
+}
+
+.timestamp {
+    margin: 0 23px;
+}
+
+.timestamp i {
+    cursor: pointer;
+}
+
+.emptyBox {
+    background: #1a1a1a;
+    border-radius: 12px;
+    padding: 24px;
+    line-height: 1.8;
+}
+
+.emptyBox a {
+    text-decoration: underline;
+}
+
+/* ---------- নিচের প্লেয়ার ---------- */
+.bottom {
+    margin-top: auto;
+    position: sticky;
+    bottom: 0;
+    background-color: black;
+    color: white;
+    font-family: 'Varela Round', sans-serif;
+    padding: 12px 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    
+}
+
+.nowInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    flex: 1 1 220px;
+}
+
+.nowInfo img {
+    width: 52px;
+    height: 52px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.nowName {
+    font-size: 1rem;
+}
+
+.nowArtist {
+    font-size: 0.8rem;
+    opacity: 0.7;
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 2 1 420px;
+    justify-content: flex-end;
+}
+
+.controls audio {
+    flex: 1;
+    min-width: 180px;
+    max-width: 520px;
+}
+
+.navBtn {
+    color: white;
+    border: 1px solid #555;
+    border-radius: 20px;
+    padding: 8px 16px;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.navBtn:hover,
+.navBtn:focus-visible {
+    background-color: #1db954;
+    border-color: #1db954;
+}
+
+@media (max-width: 800px) {
+    .container {
+        width: 94%;
+        padding: 20px 14px;
+    }
+
+    .controls {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .controls audio {
+        order: -1;
+        flex-basis: 100%;
+        max-width: none;
+    }
+}

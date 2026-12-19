@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melodify - Your favourite music is here</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&family=Varela+Round&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'player/style.css' %}">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li class="brand"><span class="logo"></span> Melodify</li>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'admin:index' %}">Admin</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="songList">
+            <h1>Best of Fahad Mohammad</h1>
+            <div class="songItemContainer">
+                {% for song in songs %}
+                <a class="songLink" href="?song={{ song.id }}">
+                    <div class="songItem {% if song.id == current.id %}active{% endif %}">
+                        {% if song.cover %}
+                            <img src="{{ song.cover.url }}" alt="{{ song.name }}">
+                        {% else %}
+                            <span class="coverFallback">{{ song.name|slice:":1" }}</span>
+                        {% endif %}
+                        <span class="songName">{{ song.name }}</span>
+                        <span class="songlistplay">
+                            <span class="timestamp">{{ song.duration }} <i class="fas songItemPlay fa-play-circle"></i></span>
+                        </span>
+                    </div>
+                </a>
+                {% empty %}
+                <div class="emptyBox">
+                    <p>এখনো কোনো গান নেই।</p>
+                    <p><a href="{% url 'admin:index' %}">Admin panel</a> থেকে গান আপলোড করো, অথবা <code>python manage.py loadsongs</code> চালাও।</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="songBanner"></div>
+    </div>
+
+    {% if current %}
+    <div class="bottom">
+        <div class="nowInfo">
+            {% if current.cover %}
+                <img src="{{ current.cover.url }}" alt="">
+            {% endif %}
+            <div>
+                <p class="nowName">{{ current.name }}</p>
+                {% if current.artist %}<p class="nowArtist">{{ current.artist }}</p>{% endif %}
+            </div>
+        </div>
+
+        <div class="controls">
+            <a href="?song={{ prev_song.id }}" class="navBtn">&laquo; Previous</a>
+            <audio controls {% if autoplay %}autoplay{% endif %} src="{{ current.audio.url }}">
+                তোমার ব্রাউজার audio সমর্থন করে না।
+            </audio>
+            <a href="?song={{ next_song.id }}" class="navBtn">Next &raquo;</a>
+        </div>
+    </div>
+    {% endif %}
+</body>
+</html>
