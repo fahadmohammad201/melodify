@@ -133,7 +133,7 @@ nav a:hover {
     text-decoration: underline;
 }
 
-/* ---------- নিচের প্লেয়ার ---------- */
+/* ---------- Bottom player ---------- */
 .bottom {
     margin-top: auto;
     position: sticky;
@@ -147,7 +147,6 @@ nav a:hover {
     justify-content: space-between;
     gap: 16px;
     flex-wrap: wrap;
-    
 }
 
 .nowInfo {

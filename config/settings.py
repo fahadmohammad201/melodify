@@ -3,7 +3,7 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# হোস্টিংয়ের সময় SECRET_KEY ও DEBUG environment variable থেকে দিও
+# When hosting, set SECRET_KEY and DEBUG through environment variables
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-change-me-before-hosting")
 DEBUG = os.environ.get("DEBUG", "True") == "True"
 ALLOWED_HOSTS = ["127.0.0.1", "localhost"] + [
@@ -66,7 +66,6 @@ USE_TZ = True
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
-# আপলোড করা গান ও cover এখানে জমা হবে
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 

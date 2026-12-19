@@ -2,12 +2,12 @@ from django.db import models
 
 
 class Song(models.Model):
-    name = models.CharField("গানের নাম", max_length=200)
-    artist = models.CharField("শিল্পী", max_length=200, blank=True)
-    audio = models.FileField("অডিও ফাইল (mp3)", upload_to="songs/")
-    cover = models.ImageField("cover ছবি", upload_to="covers/", blank=True)
+    name = models.CharField("Song name", max_length=200)
+    artist = models.CharField("Artist", max_length=200, blank=True)
+    audio = models.FileField("Audio file (mp3)", upload_to="songs/")
+    cover = models.ImageField("Cover image", upload_to="covers/", blank=True)
     duration = models.CharField(
-        "সময়", max_length=8, blank=True, help_text="যেমন: 03:45 (না দিলেও চলবে)"
+        "Duration", max_length=8, blank=True, help_text="e.g. 03:45 (optional)"
     )
     created = models.DateTimeField(auto_now_add=True)
 

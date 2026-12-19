@@ -1,8 +1,8 @@
 # Melodify (Django)
 
-JavaScript ছাড়া শুধু HTML, CSS, Python ও Django দিয়ে বানানো মিউজিক প্লেয়ার।
+A music player built with only HTML, CSS, Python and Django, without JavaScript.
 
-## চালানোর ধাপ
+## How to run
 
 ```bash
 cd melodify
@@ -17,15 +17,15 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-1. http://127.0.0.1:8000/admin এ গিয়ে লগইন করো।
-2. **Songs → Add song** এ গিয়ে নাম, mp3 ফাইল ও cover ছবি দিয়ে গান যোগ করো।
-3. http://127.0.0.1:8000 এ গিয়ে গানে ক্লিক করো।
+1. Go to http://127.0.0.1:8000/admin and log in.
+2. Go to **Songs → Add song** and add a song with a name, an mp3 file and a cover image.
+3. Go to http://127.0.0.1:8000 and click a song.
 
-## ফোল্ডার
+## Folders
 
-- `config/`  : settings.py, urls.py (প্রজেক্টের সেটিংস)
-- `player/models.py` : Song মডেল (ডেটাবেসের টেবিল)
-- `player/views.py`  : গান বেছে নেওয়া, previous/next ঠিক করা
-- `player/templates/player/index.html` : পেজের HTML
-- `player/static/player/style.css`     : ডিজাইন
-- `media/` : আপলোড করা গান ও ছবি এখানে জমা হয়
+- `config/`  : settings.py, urls.py (project settings)
+- `player/models.py` : Song model (database table)
+- `player/views.py`  : picks the current song and sets previous/next
+- `player/templates/player/index.html` : page HTML
+- `player/static/player/style.css`     : styles
+- `media/` : uploaded songs and images are stored here

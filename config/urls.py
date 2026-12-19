@@ -9,7 +9,6 @@ urlpatterns = [
     path("", include("player.urls")),
 ]
 
-# development-এ আপলোড করা ফাইল (mp3, ছবি) সার্ভ করার জন্য
-# (Range সমর্থন আছে, তাই গান আগানো-পিছানো যায়)
+# Serve uploaded media in development, with Range support so audio seeking works
 if settings.DEBUG:
     urlpatterns += [re_path(r"^media/(?P<path>.*)$", serve_media)]

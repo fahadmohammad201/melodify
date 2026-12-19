@@ -10,17 +10,17 @@ IMAGE_EXT = {".jpg", ".jpeg", ".png", ".webp"}
 
 
 class Command(BaseCommand):
-    help = "media/songs ফোল্ডারের গানগুলো স্ক্যান করে ডেটাবেসে যোগ করে"
+    help = "Scan the media/songs folder and add new songs to the database"
 
     def handle(self, *args, **options):
         songs_dir = Path(settings.MEDIA_ROOT) / "songs"
         covers_dir = Path(settings.MEDIA_ROOT) / "covers"
 
         if not songs_dir.exists():
-            self.stdout.write(self.style.ERROR(f"ফোল্ডার পাওয়া যায়নি: {songs_dir}"))
+            self.stdout.write(self.style.ERROR(f"Folder not found: {songs_dir}"))
             return
 
-        # cover: গানের ফাইলের নামের সাথে একই নামের ছবি (যেমন dehokhan.mp3 -> dehokhan.jpg)
+        # A cover is an image with the same name as the song file (e.g. dehokhan.mp3 -> dehokhan.jpg)
         covers = {}
         if covers_dir.exists():
             for f in covers_dir.iterdir():
@@ -43,6 +43,6 @@ class Command(BaseCommand):
                 cover=f"covers/{cover_name}" if cover_name else "",
             )
             added += 1
-            self.stdout.write(f"যোগ হয়েছে: {f.name}")
+            self.stdout.write(f"Added: {f.name}")
 
-        self.stdout.write(self.style.SUCCESS(f"মোট {added}টি নতুন গান যোগ হয়েছে।"))
+        self.stdout.write(self.style.SUCCESS(f"Added {added} new song(s) in total."))

@@ -38,8 +38,8 @@
                 </a>
                 {% empty %}
                 <div class="emptyBox">
-                    <p>এখনো কোনো গান নেই।</p>
-                    <p><a href="{% url 'admin:index' %}">Admin panel</a> থেকে গান আপলোড করো, অথবা <code>python manage.py loadsongs</code> চালাও।</p>
+                    <p>No songs yet.</p>
+                    <p>Upload songs from the <a href="{% url 'admin:index' %}">Admin panel</a>, or run <code>python manage.py loadsongs</code>.</p>
                 </div>
                 {% endfor %}
             </div>
@@ -62,7 +62,7 @@
         <div class="controls">
             <a href="?song={{ prev_song.id }}" class="navBtn">&laquo; Previous</a>
             <audio controls {% if autoplay %}autoplay{% endif %} src="{{ current.audio.url }}">
-                তোমার ব্রাউজার audio সমর্থন করে না।
+                Your browser does not support the audio element.
             </audio>
             <a href="?song={{ next_song.id }}" class="navBtn">Next &raquo;</a>
         </div>

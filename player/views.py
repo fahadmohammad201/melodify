@@ -22,7 +22,7 @@ def home(request):
     else:
         current = songs[0]
 
-    # তালিকার শেষে গেলে আবার শুরুতে ফিরে আসে
+    # Wrap around at both ends of the list
     index = songs.index(current)
     prev_song = songs[index - 1]
     next_song = songs[(index + 1) % len(songs)]
@@ -32,15 +32,14 @@ def home(request):
         "current": current,
         "prev_song": prev_song,
         "next_song": next_song,
-        # গান বেছে নেওয়ার পর স্বয়ংক্রিয়ভাবে বাজবে, প্রথমবার পেজ খুললে নয়
+        # Autoplay only after a song is picked, not on the first page load
         "autoplay": bool(song_id),
     }
     return render(request, "player/index.html", context)
 
 
-# ---------- Range সমর্থন করা media সার্ভার ----------
-# Django-র সাধারণ media সার্ভার Range request বোঝে না, তাই প্রগ্রেসবারে
-# গান আগানো-পিছানো যায় না। এই view সেই সমস্যা মেটায়।
+# Django's built-in media server ignores Range requests, so seeking in the
+# audio player doesn't work. serve_media adds Range support.
 RANGE_RE = re.compile(r"bytes\s*=\s*(\d*)\s*-\s*(\d*)", re.I)
 
 
@@ -60,9 +59,9 @@ def serve_media(request, path):
     try:
         full_path = safe_join(settings.MEDIA_ROOT, path)
     except Exception:
-        raise Http404("ফাইল পাওয়া যায়নি")
+        raise Http404("File not found")
     if not os.path.isfile(full_path):
-        raise Http404("ফাইল পাওয়া যায়নি")
+        raise Http404("File not found")
 
     size = os.path.getsize(full_path)
     content_type = mimetypes.guess_type(full_path)[0] or "application/octet-stream"
@@ -71,7 +70,7 @@ def serve_media(request, path):
     match = RANGE_RE.match(request.headers.get("Range", ""))
     if match:
         first, last = match.groups()
-        if first == "" and last != "":      # যেমন bytes=-500 (শেষের ৫০০ বাইট)
+        if first == "" and last != "":  # e.g. bytes=-500 (last 500 bytes)
             start = max(size - int(last), 0)
         else:
             if first:

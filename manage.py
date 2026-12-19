@@ -9,7 +9,7 @@ def main():
         from django.core.management import execute_from_command_line
     except ImportError as exc:
         raise ImportError(
-            "Django ইনস্টল করা নেই। venv চালু করে `pip install -r requirements.txt` চালাও।"
+            "Django is not installed. Activate the venv and run `pip install -r requirements.txt`."
         ) from exc
     execute_from_command_line(sys.argv)
 
