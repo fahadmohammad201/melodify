@@ -2,41 +2,60 @@ import mimetypes
 import os
 import re
 
+from urllib.parse import urlencode
+
 from django.conf import settings
+from django.contrib import messages
+from django.contrib.auth import login
+from django.contrib.auth.forms import UserCreationForm
+from django.db.models import Q
 from django.http import Http404, HttpResponse, StreamingHttpResponse
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils._os import safe_join
 
 from .models import Song
 
 
 def home(request):
-    songs = list(Song.objects.all())
+    search = request.GET.get("q","").strip()
+    songs = Song.objects.all()
+    list_params={}
+    if search:
+        songs = songs.filter(Q(name__icontains=search)|Q(artist__icontains=search))
+        list_params["q"]=search
+    song_id = request.GET.get("song","")
+    current = None
+    if song_id.isdigit():
+        current = get_object_or_404(Song, id=song_id)
 
-    if not songs:
-        return render(request, "player/index.html", {"songs": []})
-
-    song_id = request.GET.get("song")
-    if song_id and song_id.isdigit():
-        current = get_object_or_404(Song, id=int(song_id))
-    else:
+    songs = list(songs)
+    if current is None and songs:
         current = songs[0]
 
-    # Wrap around at both ends of the list
-    index = songs.index(current)
-    prev_song = songs[index - 1]
-    next_song = songs[(index + 1) % len(songs)]
+    prev_song = next_song = None
+    if current in songs:
+        index = songs.index(current)
+        prev_song = songs[index-1]
+        next_song = songs[(index+1)%len(songs)]
 
-    context = {
-        "songs": songs,
+    return render(request, "player/index.html",{
+        "songs":songs,
         "current": current,
-        "prev_song": prev_song,
-        "next_song": next_song,
-        # Autoplay only after a song is picked, not on the first page load
-        "autoplay": bool(song_id),
-    }
-    return render(request, "player/index.html", context)
+        "prev_song":prev_song,
+        "next_song":next_song,
+        "autoplay":bool(song_id),
+        "q":search,
+        "list_qs":urlencode(list_params),
+    })
 
+def signup(request):
+    form = UserCreationForm(request.POST or None)
+    if request.method == "POST" and form.is_valid():
+        user = form.save()
+        login(request, user)
+        messages.success(request, f"Welcome, {user.username}!")
+        return redirect("home")
+    return render(request,"registration/signup.html",{"form":form})
 
 # Django's built-in media server ignores Range requests, so seeking in the
 # audio player doesn't work. serve_media adds Range support.

@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Melodify - Your favourite music is here{% endblock %}</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&family=Varela+Round&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'player/style.css' %}?v=1">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li class="brand"><span class="logo"></span>Melodify</li>
+            <li><a href="{% url 'home' %}">Home</a></li>
+            {% if user.is_staff %}
+            <li><a href="{% url 'admin:index' %}">Admin</a></li>
+            {% endif %}
+            <li class="navSpacer"></li>
+            {% if user.is_authenticated %}
+            <li><i class="fas fa-user-circle"></i>{{user.username}}</li>
+            <li><form method="post"action="{% url 'logout' %}">{% csrf_token %}
+                <button type="submit"class="linkBtn">Log out</button>
+            </form></li>
+            {% else %}
+            <li><a href="{% url 'login' %}">log in</a></li>
+            <li><a href="{% url 'signup' %}"class="navCta">Sign up</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% if messages %}
+    <div class="messages">
+        {% for message in messages %}
+            <p class="message {{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+    {% block bottom %}{% endblock %}
+</body>
+</html>

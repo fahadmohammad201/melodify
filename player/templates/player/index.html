@@ -1,72 +1,63 @@
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Melodify - Your favourite music is here</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&family=Varela+Round&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <link rel="stylesheet" href="{% static 'player/style.css' %}">
-</head>
-<body>
-    <nav>
-        <ul>
-            <li class="brand"><span class="logo"></span> Melodify</li>
-            <li><a href="{% url 'home' %}">Home</a></li>
-            <li><a href="{% url 'admin:index' %}">Admin</a></li>
-        </ul>
-    </nav>
+{% extends "player/base.html" %}
 
-    <div class="container">
-        <div class="songList">
-            <h1>Best of Fahad Mohammad</h1>
-            <div class="songItemContainer">
-                {% for song in songs %}
-                <a class="songLink" href="?song={{ song.id }}">
-                    <div class="songItem {% if song.id == current.id %}active{% endif %}">
-                        {% if song.cover %}
-                            <img src="{{ song.cover.url }}" alt="{{ song.name }}">
-                        {% else %}
-                            <span class="coverFallback">{{ song.name|slice:":1" }}</span>
-                        {% endif %}
-                        <span class="songName">{{ song.name }}</span>
-                        <span class="songlistplay">
-                            <span class="timestamp">{{ song.duration }} <i class="fas songItemPlay fa-play-circle"></i></span>
-                        </span>
-                    </div>
-                </a>
-                {% empty %}
-                <div class="emptyBox">
-                    <p>No songs yet.</p>
-                    <p>Upload songs from the <a href="{% url 'admin:index' %}">Admin panel</a>, or run <code>python manage.py loadsongs</code>.</p>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-        <div class="songBanner"></div>
-    </div>
+{% block content %}
+<div class="container">
+    <div class="songList">
+        <h1>Best of Fahad Mohammad</h1>
 
-    {% if current %}
-    <div class="bottom">
-        <div class="nowInfo">
-            {% if current.cover %}
-                <img src="{{ current.cover.url }}" alt="">
+        <div class="toolbar">
+            <form method="get" action="{% url 'home' %}" class="searchForm">
+                <input type="search" name="q" value="{{ q }}" placeholder="Search by song or artist..." aria-label="Search songs">
+                <button type="submit" aria-label="Search"><i class="fas fa-search"></i></button>
+            </form>
+            {% if q %}
+                <p class="searchInfo">{{ songs|length }} result(s) for "{{ q }}" · <a href="{% url 'home' %}">Clear search</a></p>
             {% endif %}
-            <div>
-                <p class="nowName">{{ current.name }}</p>
-                {% if current.artist %}<p class="nowArtist">{{ current.artist }}</p>{% endif %}
-            </div>
         </div>
 
-        <div class="controls">
-            <a href="?song={{ prev_song.id }}" class="navBtn">&laquo; Previous</a>
-            <audio controls {% if autoplay %}autoplay{% endif %} src="{{ current.audio.url }}">
-                Your browser does not support the audio element.
-            </audio>
-            <a href="?song={{ next_song.id }}" class="navBtn">Next &raquo;</a>
+        <div class="songItemContainer">
+            {% for song in songs %}
+            <a class="songLink" href="?{% if list_qs %}{{ list_qs }}&{% endif %}song={{ song.id }}">
+                <div class="songItem {% if song.id == current.id %}active{% endif %}">
+                    {% if song.cover %}
+                        <img src="{{ song.cover.url }}" alt="{{ song.name }}">
+                    {% else %}
+                        <span class="coverFallback">{{ song.name|slice:":1" }}</span>
+                    {% endif %}
+                    <span class="songName">{{ song.name }}</span>
+                    <span class="timestamp">{{ song.duration }} <i class="fas fa-play-circle"></i></span>
+                </div>
+            </a>
+            {% empty %}
+            <div class="emptyBox">
+                {% if q %}
+                    <p>No songs found for "{{ q }}".</p>
+                {% else %}
+                    <p>No songs yet. Upload some from the <a href="{% url 'admin:index' %}">admin panel</a>, or run <code>python manage.py loadsongs</code>.</p>
+                {% endif %}
+            </div>
+            {% endfor %}
         </div>
     </div>
-    {% endif %}
-</body>
-</html>
+</div>
+{% endblock %}
+
+{% block bottom %}
+{% if current %}
+<div class="bottom">
+    <div class="nowInfo">
+        {% if current.cover %}<img src="{{ current.cover.url }}" alt="">{% endif %}
+        <div>
+            <p class="nowName">{{ current.name }}</p>
+            {% if current.artist %}<p class="nowArtist">{{ current.artist }}</p>{% endif %}
+        </div>
+    </div>
+
+    <div class="controls">
+        {% if prev_song %}<a href="?{% if list_qs %}{{ list_qs }}&{% endif %}song={{ prev_song.id }}" class="navBtn">&laquo; Previous</a>{% endif %}
+        <audio controls {% if autoplay %}autoplay{% endif %} src="{{ current.audio.url }}"></audio>
+        {% if next_song %}<a href="?{% if list_qs %}{{ list_qs }}&{% endif %}song={{ next_song.id }}" class="navBtn">Next &raquo;</a>{% endif %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
